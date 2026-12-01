@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finalizar compra | Petit Amor</title>
+<style>
+:root{--cream:#fbf7f1;--pink:#ead6d2;--sand:#d9c5b0;--brown:#6b5144;--ink:#46382f;--muted:#8b796d;--line:#eadfd5;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Arial,sans-serif}.top{background:var(--white);border-bottom:1px solid var(--line);padding:20px 5%;text-align:center}.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:2px;color:var(--brown)}.tag{font-size:10px;letter-spacing:2px;color:var(--muted)}main{max-width:980px;margin:30px auto;padding:0 18px}.intro{text-align:center;margin-bottom:25px}.intro h1{font:30px Georgia,serif;color:var(--brown);margin:5px}.intro p{color:var(--muted);margin:5px}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}.panel h2{font:21px Georgia,serif;color:var(--brown);margin:0 0 16px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:5px}.wide{grid-column:1/-1}label{font-size:12px;font-weight:bold;color:var(--brown)}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:11px;background:#fff;color:var(--ink);font:14px Arial}textarea{min-height:70px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.choice{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.choice input{width:auto}.choice label{font-size:14px;font-weight:normal}.items{display:grid;gap:12px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:0 0 12px}.item small{display:block;color:var(--muted)}.item-actions{display:flex;align-items:center;gap:7px;margin-top:8px}.qty-btn,.remove-btn{border:1px solid var(--line);background:#fff;color:var(--brown);border-radius:7px;min-width:30px;height:30px;cursor:pointer;font-weight:bold}.remove-btn{padding:0 10px;font-size:12px}.qty-value{min-width:20px;text-align:center;font-weight:bold}.cart-actions{display:flex;gap:8px}.cart-actions .btn{flex:1}.hidden{display:none!important}.totalrow{display:flex;justify-content:space-between;padding:7px 0}.grand{border-top:1px solid var(--line);margin-top:8px;padding-top:13px;font-weight:bold;font-size:18px;color:var(--brown)}.shipping{background:#f7f0e9;padding:12px;border-radius:8px;font-size:13px;margin:12px 0}.btn{display:block;width:100%;border:0;border-radius:25px;background:var(--brown);color:#fff;padding:14px;font-weight:bold;letter-spacing:.5px;cursor:pointer;margin-top:15px}.secondary{background:#fff;color:var(--brown);border:1px solid var(--brown)}.notice{background:#fff8e9;border:1px solid #ead9b6;border-radius:8px;padding:12px;font-size:12px;color:#725c3e;margin-top:12px}.empty{text-align:center;padding:35px}.back{color:var(--brown);text-decoration:none;font-size:13px}@media(max-width:720px){.layout{grid-template-columns:1fr}.field-grid{grid-template-columns:1fr}.wide{grid-column:auto}main{margin:20px auto}.panel{padding:18px}}
+.hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body><header class="top"><div class="brand">PETIT AMOR</div><div class="tag">PEQUEÑOS MOMENTOS, GRANDES HISTORIAS</div></header>
+<main><div class="intro"><a class="back" href="index-prueba-checkout.html">← Volver al catálogo</a><h1>Finaliza tu compra ♡</h1><p>Estamos felices de preparar algo especial para tus pequeños.</p></div>
+<div id="checkout"><div class="layout"><div id="checkout-details" class="hidden">
+<section class="panel"><h2>1. Datos de contacto</h2><div class="field-grid"><div class="field wide"><label for="name">Nombre completo *</label><input id="name" autocomplete="name" required placeholder="Nombre y apellidos"></div><div class="field"><label for="phone">WhatsApp *</label><input id="phone" autocomplete="tel" inputmode="tel" required placeholder="Ej. 3001234567"></div><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></div></div></section>
+<section class="panel"><h2>2. Dirección de entrega</h2><div class="field-grid"><div class="field"><label for="department">Departamento *</label><select id="department" required autocomplete="address-level1"><option value="">Selecciona un departamento</option></select></div><div class="field"><label for="city">Ciudad o municipio *</label><select id="city" required autocomplete="address-level2" disabled><option value="">Primero selecciona un departamento</option></select><small class="hint" id="city-hint">Selecciona primero el departamento para consultar sus municipios.</small></div><div class="field wide"><label for="address">Dirección completa *</label><input id="address" autocomplete="street-address" required placeholder="Calle, carrera, número"></div><div class="field wide"><label for="neighborhood">Barrio (opcional)</label><input id="neighborhood" autocomplete="address-level3" placeholder="Nombre del barrio"></div><div class="field wide"><label for="extra">Instrucciones de entrega (opcional)</label><textarea id="extra" placeholder="Apartamento, conjunto, punto de referencia"></textarea></div></div></section>
+<section class="panel"><h2>3. Medio de pago</h2><div class="choice"><input type="radio" name="payment" id="wompi" value="Wompi" checked><label for="wompi">Wompi · tarjeta y medios habilitados en la pasarela</label></div><div class="choice"><input type="radio" name="payment" id="transfer" value="Transferencia bancaria"><label for="transfer">Transferencia bancaria · confirmación manual</label></div></section>
+<section class="panel"><h2>4. Verificación de seguridad</h2><p class="hint">Verificamos tu solicitud para proteger tu compra y nuestro inventario.</p><div class="cf-turnstile" data-sitekey="0x4AAAAAAGUoIegH1p9s5XzV" data-action="checkout" data-theme="light" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired" data-error-callback="onTurnstileError"></div><div class="hp-field" aria-hidden="true"><label for="website">No completar este campo</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div></section>
+</div><aside><section class="panel"><h2>Resumen de tu pedido</h2><div id="items" class="items"></div><div class="totalrow"><span>Subtotal prendas</span><strong id="subtotal">—</strong></div><div class="shipping" id="shipping-info"></div><div class="totalrow"><span>Envío a cargo del cliente</span><strong id="shipping-cost">Por cotizar</strong></div><div class="totalrow grand"><span>Total parcial</span><strong id="total">—</strong></div><p class="hint">El total final se confirma al conocer la tarifa de envío, excepto cuando aplica envío gratis.</p><button class="btn" id="finalize">Finalizar compra</button><button class="btn secondary" id="continue-shopping" type="button">Seguir comprando</button><button class="btn secondary hidden" id="back-to-cart" type="button">Volver a editar carrito</button><div class="notice">Versión de prueba: al continuar se registrará un pedido pendiente en la hoja de pruebas. No se realizará ningún cobro ni se descontará inventario hasta confirmar el pago.</div></section></aside></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const CART_KEY='petitAmorCart_v1',FREE_SHIPPING=180000;
+// Pega aquí la URL de la IMPLEMENTACIÓN DE PRUEBA del Apps Script, nunca la URL de producción.
+const CHECKOUT_ENDPOINT='https://script.google.com/macros/s/AKfycby1C-5DqF2dCd1Lk_och8mioHnIrw4oHsGFOI_1rrRo3TvfCmHJMjJ-j4SgxpeaI_IawA/exec';
+const DEPARTMENTS=['Amazonas','Antioquia','Arauca','Atlántico','Bogotá, D.C.','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés y Providencia','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'];
+const MUNICIPALITIES_URL='https://raw.githubusercontent.com/marcovega/colombia-json/master/colombia.min.json';
+let municipalityData=[];
+const normalizeText=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function loadDepartmentOptions(){ $('department').innerHTML='<option value="">Selecciona un departamento</option>'+DEPARTMENTS.map(d=>`<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join(''); }
+async function loadMunicipalityData(){try{const response=await fetch(MUNICIPALITIES_URL,{cache:'force-cache'});if(!response.ok)throw new Error('No fue posible consultar la lista');const data=await response.json();if(!Array.isArray(data))throw new Error('Formato de municipios no válido');municipalityData=data;if($('department').value)updateCities();}catch(error){municipalityData=[];$('city-hint').textContent='No pudimos cargar la lista automática. Puedes continuar por WhatsApp para validar el municipio.';}}
+function updateCities(){const department=$('department').value;$('city').innerHTML='<option value="">Selecciona una ciudad o municipio</option>';if(!department){$('city').disabled=true;$('city-hint').textContent='Selecciona primero el departamento.';return;}if(normalizeText(department)==='bogota, d.c.'){$('city').innerHTML+='<option value="Bogotá, D.C.">Bogotá, D.C.</option>';$('city').disabled=false;$('city-hint').textContent='Selecciona Bogotá, D.C.';return;}const record=municipalityData.find(d=>normalizeText(d.departamento)===normalizeText(department));if(!record){$('city').disabled=true;$('city-hint').textContent='No fue posible cargar los municipios. Intenta nuevamente con conexión a internet.';return;}const cities=[...new Set(record.ciudades||[])].sort((a,b)=>a.localeCompare(b,'es'));$('city').innerHTML='<option value=\"\">Selecciona una ciudad o municipio</option>'+cities.map(c=>`<option value=\"${escapeHtml(c)}\">${escapeHtml(c)}</option>`).join('');$('city').disabled=false;$('city-hint').textContent=`${cities.length} municipios disponibles. Abre la lista y selecciona el municipio.`;}
+loadDepartmentOptions();loadMunicipalityData();
+const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n||0);
+let cart=[];try{const params=new URLSearchParams(window.location.search);const cartFromUrl=params.get('cart');if(cartFromUrl){const parsed=JSON.parse(cartFromUrl);if(Array.isArray(parsed))cart=parsed;}if(!cart.length){const saved=JSON.parse(localStorage.getItem(CART_KEY)||'[]');if(Array.isArray(saved))cart=saved;}}catch(e){cart=[];}
+try{if(cart.length)localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}
+function getSubtotal(){return cart.reduce((n,it)=>n+(Number(it.price)||0)*(Number(it.qty)||0),0);}
+function persistCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}}
+function draw(){if(!cart.length){$('checkout').innerHTML='<section class="panel empty"><h2>Tu carrito está vacío ♡</h2><p>Agrega tus prendas favoritas para continuar.</p><a class="back" href="index-prueba-checkout.html">Volver al catálogo</a></section>';return;}
+$('items').innerHTML=cart.map((it,index)=>`<div class="item"><div><strong>${escapeHtml(it.name||it.id)}</strong><small>REF. ${escapeHtml(it.id)} · Talla ${escapeHtml(it.size)}</small><div class="item-actions"><button class="qty-btn" type="button" data-action="minus" data-index="${index}" aria-label="Disminuir cantidad">−</button><span class="qty-value">${Number(it.qty)||1}</span><button class="qty-btn" type="button" data-action="plus" data-index="${index}" aria-label="Aumentar cantidad">+</button><button class="remove-btn" type="button" data-action="remove" data-index="${index}">Eliminar</button></div></div><strong>${money((Number(it.price)||0)*(Number(it.qty)||0))}</strong></div>`).join('');
+const subtotal=getSubtotal();$('subtotal').textContent=money(subtotal);updateTotals();}
+function updateTotals(){const subtotal=getSubtotal();const free=subtotal>=FREE_SHIPPING;$('shipping-info').textContent=free?'¡Tu compra alcanza el beneficio de envío gratis! Petit Amor asumirá el costo del transporte.':`Te faltan ${money(FREE_SHIPPING-subtotal)} en prendas para obtener envío gratis. La tarifa se cotizará según tu dirección.`;$('shipping-cost').textContent=free?'Gratis':'Por cotizar';$('total').textContent=money(subtotal);}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('department').addEventListener('change',updateCities);
+$('items').addEventListener('click',function(event){const button=event.target.closest('button[data-action]');if(!button||checkoutSubmitting)return;const index=Number(button.dataset.index);if(!Number.isInteger(index)||!cart[index])return;const action=button.dataset.action;if(action==='plus')cart[index].qty=(Number(cart[index].qty)||1)+1;else if(action==='minus'){cart[index].qty=(Number(cart[index].qty)||1)-1;if(cart[index].qty<1)cart.splice(index,1);}else if(action==='remove')cart.splice(index,1);persistCart();draw();});
+$('finalize').addEventListener('click',function(){if(!cart.length)return;$('checkout-details').classList.remove('hidden');$('finalize').classList.add('hidden');$('back-to-cart').classList.remove('hidden');$('checkout-details').scrollIntoView({behavior:'smooth',block:'start'});});
+$('back-to-cart').addEventListener('click',function(){$('checkout-details').classList.add('hidden');$('finalize').classList.remove('hidden');$('back-to-cart').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('continue-shopping').addEventListener('click',function(){persistCart();location.href='index-prueba-checkout.html';});
+let checkoutSubmitting=false;
+let checkoutRequestKey='';
+try{checkoutRequestKey=sessionStorage.getItem('petitAmorCheckoutRequestKey')||'';}catch(e){}
+if(!checkoutRequestKey){checkoutRequestKey='PAWEB_'+Date.now()+'_'+Math.random().toString(36).slice(2,12);try{sessionStorage.setItem('petitAmorCheckoutRequestKey',checkoutRequestKey);}catch(e){}}
+
+function showCheckoutResult(message,isError){const notice=document.querySelector('.notice');if(notice){notice.textContent=message;notice.style.background=isError?'#fff0ed':'#f1f7ef';notice.style.color=isError?'#8a3f32':'#45613f';}}
+let turnstileResponseToken='';
+window.onTurnstileSuccess=function(token){turnstileResponseToken=String(token||'');};
+window.onTurnstileExpired=function(){turnstileResponseToken='';};
+window.onTurnstileError=function(){turnstileResponseToken='';};
+
+function submitCheckoutOrder(){
+ if(checkoutSubmitting)return;
+ const required=['name','phone','department','city','address'];
+ for(const id of required){if(!$(id).value.trim()){$(id).focus();alert('Por favor completa los campos obligatorios.');return;}}
+ if(!DEPARTMENTS.some(d=>normalizeText(d)===normalizeText($('department').value))){$('department').focus();alert('Selecciona un departamento de la lista.');return;}
+ if(!$('city').value){$('city').focus();alert('Selecciona una ciudad o municipio.');return;}
+ if(!cart.length)return;
+ if(!turnstileResponseToken){alert('Completa la verificación de seguridad antes de continuar.');return;}
+ if(!/^https:\/\//.test(CHECKOUT_ENDPOINT)||CHECKOUT_ENDPOINT.indexOf('PEGAR_URL')>=0){alert('Falta configurar la URL de la implementación de prueba de Apps Script. No se enviaron datos.');return;}
+ const items=cart.map(it=>({id:String(it.id||''),size:String(it.size||''),qty:Number(it.qty)||0}));
+ if(items.some(it=>!it.id||!it.size||!Number.isInteger(it.qty)||it.qty<1)){alert('Hay una prenda del carrito con datos incompletos. Regresa al catálogo y vuelve a agregarla.');return;}
+ const paymentMethod=document.querySelector('input[name="payment"]:checked')?.value||'';
+ const payload={action:'createCheckoutOrder',idempotencyKey:checkoutRequestKey,customer:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),department:$('department').value.trim(),municipality:$('city').value.trim(),address:$('address').value.trim(),neighborhood:$('neighborhood').value.trim(),deliveryNotes:$('extra').value.trim(),paymentMethod:paymentMethod,items:items,turnstileToken:turnstileResponseToken,website:$('website').value};
+ const button=$('submit');button.disabled=true;button.textContent='Registrando pedido…';checkoutSubmitting=true;
+ let frame=document.getElementById('checkout-result-frame');if(!frame){frame=document.createElement('iframe');frame.name='checkoutResultFrame';frame.id='checkout-result-frame';frame.style.display='none';document.body.appendChild(frame);}
+ let form=document.getElementById('checkout-submit-form');if(form)form.remove();form=document.createElement('form');form.id='checkout-submit-form';form.method='POST';form.action=CHECKOUT_ENDPOINT;form.target='checkoutResultFrame';form.style.display='none';
+ const field=document.createElement('input');field.type='hidden';field.name='payload';field.value=JSON.stringify(payload);form.appendChild(field);document.body.appendChild(form);
+ showCheckoutResult('Estamos registrando tu pedido y verificando las existencias. No cierres esta ventana.',false);form.submit();
+}
+window.addEventListener('message',function(event){
+ if(!event.data||event.data.type!=='PETIT_AMOR_CHECKOUT_RESULT')return;
+ // Apps Script puede entregar el postMessage desde un marco interno de Google;
+ // validamos el origen permitido y el identificador único de esta solicitud.
+ let messageHost='';
+ try{messageHost=new URL(event.origin).hostname.toLowerCase();}catch(e){return;}
+ const trustedGoogleOrigin=messageHost==='script.google.com'||messageHost.endsWith('.google.com')||messageHost.endsWith('.googleusercontent.com');
+ if(!trustedGoogleOrigin||event.data.requestKey!==checkoutRequestKey)return;
+ const result=event.data.data||{};checkoutSubmitting=false;$('finalize').disabled=false;$('finalize').textContent='Finalizar compra';
+ if(!result.ok){turnstileResponseToken='';if(window.turnstile)window.turnstile.reset();showCheckoutResult(result.message||'No fue posible registrar el pedido. Revisa los datos e inténtalo nuevamente.',true);return;}
+ try{sessionStorage.removeItem('petitAmorCheckoutRequestKey');}catch(e){}
+ $('finalize').disabled=true;$('finalize').textContent='Pedido registrado';
+ const shipping=result.shippingNeedsQuote?'El envío está pendiente de cotización.':'Aplica el beneficio de envío gratis; falta coordinar el despacho.';
+ const totalMessage=result.shippingNeedsQuote?'Subtotal de prendas: '+money(result.subtotal)+'. El transporte aún no está incluido; te confirmaremos su valor antes del pago.':'Total del pedido: '+money(result.totalBeforeShippingQuote||result.subtotal)+'.';
+ showCheckoutResult('¡Gracias! Tu pedido '+result.orderNo+' quedó registrado con estado Pendiente. '+shipping+' '+totalMessage+' Petit Amor se comunicará contigo para confirmar el pago y despacho.',false);
+ try{localStorage.removeItem(CART_KEY);}catch(e){}
+});
+// El envío solo se habilita después de revisar el carrito y pulsar el botón de confirmación.
+const submitButton=document.createElement('button');submitButton.type='button';submitButton.id='submit';submitButton.className='btn';submitButton.textContent='Confirmar y registrar pedido';submitButton.addEventListener('click',submitCheckoutOrder);
+$('checkout-details').appendChild(submitButton);
+draw();
+</script></body></html>
