@@ -353,16 +353,51 @@ function loadProducts(){
     .catch(error=>{products=[];const label=document.getElementById('inventory-status');if(label)label.textContent='No pudimos cargar la colección. Actualiza la página o inténtalo más tarde.';render();});
 }
 function isSoldOut(p){return p.status==='Agotado'}
-function isBabyProduct(p){const text=[p.name,p.description,p.category,p.brand].join(' ').toLowerCase();const sizeText=(p.sizes||[]).join(' ').toLowerCase();return /beb[eé]|newborn|reci[eé]n nacido|0\s*[-a]\s*3\s*(m|mes|month)|3\s*(m|mes|month)|6\s*(m|mes|month)|9\s*(m|mes|month)|12\s*(m|mes|month)|18\s*(m|mes|month)|24\s*(m|mes|month)/i.test(text+' '+sizeText)}
+function babySizeMonths(value){
+  const raw=String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  if(!raw)return null;
+  if(/newborn|recien nacido|rn\b/.test(raw))return {min:0,max:1};
+  // Tallas expresadas como rango: 0-3M, 3 a 6 meses, 6-9M, etc.
+  let m=raw.match(/(\d{1,2})\s*(?:-|a|hasta)\s*(\d{1,2})\s*(?:m|mes(?:es)?|month(?:s)?)/i);
+  if(m)return {min:Number(m[1]),max:Number(m[2])};
+  // Tallas puntuales: 3M, 6 meses, 12M, 18M, 24M.
+  m=raw.match(/(?:^|\D)(\d{1,2})\s*(?:m|mes(?:es)?|month(?:s)?)(?:\D|$)/i);
+  if(m){const n=Number(m[1]);if(n>=0&&n<=24)return {min:n,max:n};}
+  return null;
+}
+function productBabyRanges(p){
+  const values=[...(Array.isArray(p.sizes)?p.sizes:[]),...(Array.isArray(p.availableSizes)?p.availableSizes:[])];
+  const ranges=values.map(babySizeMonths).filter(Boolean);
+  const text=[p.name,p.description,p.age,p.ageRange,p.size,p.category].join(' ');
+  const textRange=babySizeMonths(text);if(textRange)ranges.push(textRange);
+  return ranges;
+}
+function isBabyProduct(p){
+  const text=[p.name,p.description,p.age,p.ageRange].join(' ').toLowerCase();
+  if(/beb[eé]|newborn|reci[eé]n nacido/.test(text))return true;
+  return productBabyRanges(p).some(r=>r.min<=24&&r.max<=24);
+}
 let audienceFilter='',ageFilter='',saleFilter=false;
 function chooseAge(audience){const box=document.getElementById('age-chooser');const opts=document.getElementById('age-options');document.getElementById('age-title').textContent=audience==='Bebés'?'¿Qué edad tiene tu bebé?':audience==='Niña'?'¿Para qué edad buscas?':'¿Para qué edad buscas?';const ages=audience==='Bebés'?['0 a 3 meses','3 a 6 meses','6 a 12 meses','12 a 18 meses','18 a 24 meses']:['2 a 3 años','4 a 5 años','6 años'];opts.innerHTML=ages.map(a=>`<button type="button" class="age-option" data-action="age-choice" data-audience="${audience}" data-age="${a}" onclick="openAgeCollection('${audience}','${a}')">${a}</button>`).join('')+`<button type="button" class="age-option" data-action="age-choice" data-audience="${audience}" data-age="Todas las edades" onclick="openAgeCollection('${audience}','Todas las edades')">Todas las edades</button>`;box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'center'});}
 function hideAgeChooser(){document.getElementById('age-chooser').hidden=true;document.getElementById('colecciones').scrollIntoView({behavior:'smooth'});}
-function openAgeCollection(audience,age){ageFilter=age==='Todas las edades'?'':age;openCollection('audience',audience,(audience==='Bebés'?'Bebés':'Colección '+(audience==='Niña'?'niñas':'niños'))+' · '+age);}
+function openAgeCollection(audience,age){ageFilter=age==='Todas las edades'?'':age;openCollection('audience',audience,(audience==='Bebés'?'Bebés de 0 a 24 meses':'Colección '+(audience==='Niña'?'niñas':'niños'))+' · '+age);}
 function openCollection(type,value,title){document.getElementById('search').value='';document.getElementById('category').value=type==='category'?value:'';document.getElementById('gender').value=type==='audience'&&value!=='Bebés'?value:'';audienceFilter=type==='audience'?value:'';saleFilter=type==='sale';if(type!=='audience')ageFilter='';document.getElementById('collection-title').textContent=title;document.getElementById('productos').classList.add('collection-open');document.getElementById('age-chooser').hidden=true;render();document.getElementById('productos').scrollIntoView({behavior:'smooth'});}
 function showHome(){document.getElementById('productos').classList.remove('collection-open');document.getElementById('age-chooser').hidden=true;audienceFilter='';ageFilter='';saleFilter=false;document.getElementById('inicio').scrollIntoView({behavior:'smooth'});}
 function isSaleProduct(p){return p.onSale===true||p.sale===true||p.offer===true||p.isOffer===true||p.discount===true||Number(p.salePrice||p.offerPrice||p.discountPrice||0)>0||Number(p.originalPrice||p.compareAtPrice||0)>Number(p.price||0);}
-function matchesAge(p){if(!ageFilter)return true;const sizes=(p.availableSizes||p.sizes||[]).join(' ').toLowerCase();const name=[p.name,p.description].join(' ').toLowerCase();const source=sizes+' '+name;const map={'0 a 3 meses':/(0\s*[-a]\s*3\s*(m|mes)|newborn|reci[eé]n nacido)/,'3 a 6 meses':/(3\s*[-a]\s*6\s*(m|mes)|3m|6m)/,'6 a 12 meses':/(6\s*[-a]\s*12\s*(m|mes)|6m|9m|12m)/,'12 a 18 meses':/(12\s*[-a]\s*18\s*(m|mes)|12m|18m)/,'18 a 24 meses':/(18\s*[-a]\s*24\s*(m|mes)|18m|24m)/,'2 a 3 años':/(\b2t?\b|\b3t?\b|2\s*a\s*3\s*años)/,'4 a 5 años':/(\b4t?\b|\b5t?\b|4\s*a\s*5\s*años)/,'6 años':/(\b6t?\b|\b6\s*años)/};return map[ageFilter]?map[ageFilter].test(source):true;}
-function render(){const q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value,g=document.getElementById('gender').value;const list=products.filter(p=>p.status==='Disponible'&&(!saleFilter||isSaleProduct(p))&&(!q||(p.name+' '+p.id+' '+p.brand+' '+p.gender).toLowerCase().includes(q))&&(!c||p.category===c)&&(!g||p.gender===g)&&(!audienceFilter||(audienceFilter==='Bebés'?isBabyProduct(p):p.gender===audienceFilter))&&matchesAge(p));document.getElementById('grid').innerHTML=list.length?list.map(p=>{const sold=isSoldOut(p),verified=p.status==='Disponible';const sizes=inventoryReady?(p.availableSizes||[]):p.sizes;return `<article class="card ${sold?'sold-out':''}"><div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy"></div><div class="cat">${p.category} · ${p.brand}</div><div class="reference">REF. ${p.id}</div><h3>${p.name}</h3><p>${p.description}</p><div class="sizes">Público: ${p.gender}</div><div class="price">${money(p.price)}</div><div class="sizes">Tallas: ${sizes.length?sizes.join(', '):(sold?'Sin existencias':'Por verificar')}</div>${sold?'<div class="soldout-badge">Agotado</div>':verified?`<div class="card-actions"><button class="small-btn primary" onclick="openProduct('${p.id}')">Ver producto</button><button class="small-btn" onclick="order('${p.id}')">Consultar</button></div>`:'<div class="soldout-note">Disponibilidad por verificar</div>'}</article>`}).join(''):'<div class="empty">No encontramos productos con esa búsqueda. ♡</div>'}
+function matchesAge(p){
+  if(!ageFilter)return true;
+  if(ageFilter.includes('meses')){
+    const bounds={'0 a 3 meses':[0,3],'3 a 6 meses':[3,6],'6 a 12 meses':[6,12],'12 a 18 meses':[12,18],'18 a 24 meses':[18,24]}[ageFilter];
+    if(!bounds)return true;
+    return productBabyRanges(p).some(r=>r.max>=bounds[0]&&r.min<=bounds[1]);
+  }
+  const sizes=(p.availableSizes||p.sizes||[]).join(' ').toLowerCase();
+  const name=[p.name,p.description].join(' ').toLowerCase();
+  const source=sizes+' '+name;
+  const map={'2 a 3 años':/(\b2t?\b|\b3t?\b|2\s*a\s*3\s*años)/,'4 a 5 años':/(\b4t?\b|\b5t?\b|4\s*a\s*5\s*años)/,'6 años':/(\b6t?\b|\b6\s*años)/};
+  return map[ageFilter]?map[ageFilter].test(source):true;
+}
+function render(){const q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value,g=document.getElementById('gender').value;const list=products.filter(p=>p.status==='Disponible'&&(!saleFilter||isSaleProduct(p))&&(!q||(p.name+' '+p.id+' '+p.brand+' '+p.gender).toLowerCase().includes(q))&&(!c||p.category===c)&&(!g||p.gender===g)&&(!audienceFilter||(audienceFilter==='Bebés'?isBabyProduct(p):(!isBabyProduct(p)&&p.gender===audienceFilter)))&&matchesAge(p));document.getElementById('grid').innerHTML=list.length?list.map(p=>{const sold=isSoldOut(p),verified=p.status==='Disponible';const sizes=inventoryReady?(p.availableSizes||[]):p.sizes;return `<article class="card ${sold?'sold-out':''}"><div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy"></div><div class="cat">${p.category} · ${p.brand}</div><div class="reference">REF. ${p.id}</div><h3>${p.name}</h3><p>${p.description}</p><div class="sizes">Público: ${p.gender}</div><div class="price">${money(p.price)}</div><div class="sizes">Tallas: ${sizes.length?sizes.join(', '):(sold?'Sin existencias':'Por verificar')}</div>${sold?'<div class="soldout-badge">Agotado</div>':verified?`<div class="card-actions"><button class="small-btn primary" onclick="openProduct('${p.id}')">Ver producto</button><button class="small-btn" onclick="order('${p.id}')">Consultar</button></div>`:'<div class="soldout-note">Disponibilidad por verificar</div>'}</article>`}).join(''):'<div class="empty">No encontramos productos con esa búsqueda. ♡</div>'}
 function openProduct(id){const p=products.find(x=>x.id===id);if(!p||p.status!=='Disponible'){alert('No podemos confirmar existencias para esta prenda.');return;}const sizes=p.availableSizes||[];let actions='<label for="size">Selecciona una talla</label><select id="size" onchange="updateQtyLimit(\''+p.id+'\')">'+sizes.map(function(v){return '<option value="'+v+'">'+v+' · '+p.stockBySize[normalizeSize(v)]+' disponible(s)</option>';}).join('')+'</select><label for="qty">Cantidad</label><input id="qty" type="number" min="1" max="'+(p.stockBySize[normalizeSize(sizes[0])]||1)+'" value="1"><div class="modal-actions"><button class="btn" onclick="addCurrentProductToCart(\''+p.id+'\')">Agregar al carrito</button><button class="small-btn" onclick="order(\''+p.id+'\',true)">Consultar por WhatsApp</button></div>';document.getElementById('detail').innerHTML='<img src="'+p.image+'" alt="'+p.name+'"><div class="cat">'+p.category+' · '+p.brand+'</div><h2>'+p.name+'</h2><p>'+p.description+'</p><p><b>Precio:</b> '+money(p.price)+'<br><b>Tallas disponibles:</b> '+sizes.join(', ')+'<br><b>Referencia:</b> '+p.id+'<br><b>Público:</b> '+p.gender+'</p>'+actions;document.getElementById('modal').classList.add('open')}
 function updateQtyLimit(id){const p=products.find(x=>x.id===id);const size=document.getElementById('size').value;const max=p.stockBySize[normalizeSize(size)]||1;const qty=document.getElementById('qty');qty.max=max;if(Number(qty.value)>max)qty.value=max}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
